@@ -9,6 +9,10 @@ A modern food delivery mobile application built with **React Native + Expo Route
 ### Authentication
 - Login screen
 - Persistent login state
+
+https://github.com/user-attachments/assets/8f720f90-a0a5-4073-9ee4-8c100364e3f7
+
+
 - Logout functionality
 
 ### Navigation
