@@ -1,98 +1,117 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Text, TouchableOpacity, ActivityIndicator } from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { SafeAreaView } from "react-native-safe-area-context";
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
+import { router } from "expo-router";
+
+import { LinearGradient } from "expo-linear-gradient";
+
+import { useContext, useEffect } from "react";
+
+import { AuthContext } from "../../context/AuthContext";
+
+export default function () {
+  const { user, loading } = useContext(AuthContext);
+
+  useEffect(() => {
+    if (loading) return;
+
+    if (user) {
+      router.replace("/(tabs)/home");
+    }
+  }, [user, loading]);
+
+  if (loading) {
     return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
+      <SafeAreaView
+        style={{
+          flex: 1,
+
+          justifyContent: "center",
+
+          alignItems: "center",
+
+          backgroundColor: "#09090B",
+        }}
+      >
+        <ActivityIndicator size="large" color="#FF7A00" />
+      </SafeAreaView>
     );
   }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <LinearGradient
+      colors={["#0B0F14", "#1D2430"]}
+      style={{
+        flex: 1,
+      }}
+    >
+      <SafeAreaView
+        style={{
+          flex: 1,
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+          padding: 30,
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+          justifyContent: "center",
+        }}
+      >
+        <Text
+          style={{
+            fontSize: 90,
+          }}
+        >
+          🍔
+        </Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <Text
+          style={{
+            fontSize: 52,
 
-        {Platform.OS === 'web' && <WebBadge />}
+            fontWeight: "700",
+
+            color: "white",
+          }}
+        >
+          Foodly
+        </Text>
+
+        <Text
+          style={{
+            fontSize: 18,
+
+            color: "#aaa",
+
+            marginTop: 10,
+          }}
+        >
+          Luxury food delivery experience
+        </Text>
+
+        <TouchableOpacity
+          onPress={() => router.replace("/login")}
+          style={{
+            backgroundColor: "#FF7A00",
+
+            padding: 20,
+
+            borderRadius: 24,
+
+            marginTop: 40,
+          }}
+        >
+          <Text
+            style={{
+              textAlign: "center",
+
+              fontWeight: "700",
+
+              color: "white",
+            }}
+          >
+            Get Started
+          </Text>
+        </TouchableOpacity>
       </SafeAreaView>
-    </ThemedView>
+    </LinearGradient>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});
